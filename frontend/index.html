@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Biblioteca</title>
+
+    <!-- Estilos principales de la aplicación -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <div class="contenedor">
+            <h1>📚 Sistema de Biblioteca</h1>
+            <p>Gestión de usuarios, libros y préstamos</p>
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <!-- Menú principal -->
+        <nav class="menu">
+            <button class="menu-btn activo" data-seccion="usuarios">
+                Usuarios
+            </button>
+
+            <button class="menu-btn" data-seccion="libros">
+                Libros
+            </button>
+
+            <button class="menu-btn" data-seccion="prestamos">
+                Préstamos
+            </button>
+
+            <button class="menu-btn" data-seccion="historial">
+                Historial
+            </button>
+        </nav>
+
+        <!-- Sección de usuarios -->
+        <section id="usuarios" class="seccion activa">
+            <h2>Gestión de usuarios</h2>
+
+            <form id="formUsuario">
+                <input type="text" id="nombreUsuario"
+                    placeholder="Nombre completo" required>
+
+                <input type="text" id="cedulaUsuario"
+                    placeholder="Cédula" required>
+
+                <input type="email" id="correoUsuario"
+                    placeholder="Correo electrónico" required>
+
+                <input type="text" id="telefonoUsuario"
+                    placeholder="Teléfono" required>
+
+                <button type="submit">Registrar usuario</button>
+            </form>
+
+            <h3>Usuarios registrados</h3>
+            <div id="listaUsuarios"></div>
+        </section>
+
+        <!-- Sección de libros -->
+        <section id="libros" class="seccion">
+            <h2>Gestión de libros</h2>
+
+            <form id="formLibro">
+                <input type="text" id="tituloLibro"
+                    placeholder="Título del libro" required>
+
+                <input type="text" id="autorLibro"
+                    placeholder="Autor" required>
+
+                <input type="text" id="isbnLibro"
+                    placeholder="ISBN" required>
+
+                <input type="text" id="categoriaLibro"
+                    placeholder="Categoría" required>
+
+                <button type="submit">Registrar libro</button>
+            </form>
+
+            <h3>Libros disponibles</h3>
+            <div id="listaLibros"></div>
+        </section>
+
+        <!-- Sección de préstamos -->
+        <section id="prestamos" class="seccion">
+            <h2>Registrar préstamo</h2>
+
+            <form id="formPrestamo">
+                <label for="usuarioPrestamo">Seleccionar usuario</label>
+                <select id="usuarioPrestamo" required>
+                    <option value="">Seleccione un usuario</option>
+                </select>
+
+                <label for="libroPrestamo">Seleccionar libro</label>
+                <select id="libroPrestamo" required>
+                    <option value="">Seleccione un libro</option>
+                </select>
+
+                <label for="fechaDevolucion">Fecha de devolución</label>
+                <input type="date" id="fechaDevolucion" required>
+
+                <button type="submit">Registrar préstamo</button>
+            </form>
+        </section>
+
+        <!-- Sección de historial -->
+        <section id="historial" class="seccion">
+            <h2>Historial de préstamos</h2>
+
+            <button id="btnActualizarHistorial">
+                Actualizar historial
+            </button>
+
+            <div id="listaPrestamos"></div>
+        </section>
+
+        <!-- Mensajes del sistema -->
+        <div id="mensaje" class="mensaje"></div>
+
+    </main>
+
+    <footer>
+        <p>Sistema de Biblioteca - Arquitectura de Microservicios</p>
+    </footer>
+
+    <!-- Lógica de comunicación con las APIs -->
+    <script src="app.js"></script>
+
+</body>
+</html>

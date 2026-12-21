@@ -1,0 +1,215 @@
+
+/* Configuración general de la página */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* Encabezado */
+.encabezado {
+    background: #173b67;
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+}
+
+.encabezado h1 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+/* Menú de navegación */
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.menu-btn {
+    background: #dbeafe;
+    color: #173b67;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.menu-btn:hover,
+.menu-btn.activo {
+    background: #173b67;
+    color: white;
+}
+
+/* Secciones */
+.seccion {
+    display: none;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 25px;
+}
+
+.seccion.activa {
+    display: block;
+}
+
+.seccion h2 {
+    color: #173b67;
+    margin-bottom: 20px;
+}
+
+.seccion h3 {
+    margin: 25px 0 12px;
+}
+
+/* Formularios */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 600px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #60a5fa;
+    border-color: #2563eb;
+}
+
+label {
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* Botones */
+button {
+    transition: background 0.2s ease;
+}
+
+form button,
+#btnActualizarHistorial {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+form button:hover,
+#btnActualizarHistorial:hover {
+    background: #1d4ed8;
+}
+
+/* Tarjetas de información */
+.tarjeta {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 10px 0;
+}
+
+.tarjeta p {
+    margin: 5px 0;
+}
+
+/* Estados */
+.disponible {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.no-disponible {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.estado-prestado {
+    color: #d97706;
+    font-weight: bold;
+}
+
+.estado-devuelto {
+    color: #15803d;
+    font-weight: bold;
+}
+
+/* Mensajes */
+.mensaje {
+    display: none;
+    padding: 15px;
+    border-radius: 7px;
+    margin: 20px 0;
+}
+
+.mensaje.exito {
+    display: block;
+    background: #dcfce7;
+    color: #166534;
+}
+
+.mensaje.error {
+    display: block;
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Pie de página */
+footer {
+    background: #173b67;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 30px;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 600px) {
+    .contenedor {
+        width: 94%;
+    }
+
+    .encabezado h1 {
+        font-size: 23px;
+    }
+
+    .menu {
+        flex-direction: column;
+    }
+
+    .menu-btn {
+        width: 100%;
+    }
+
+    .seccion {
+        padding: 18px;
+    }
+}
